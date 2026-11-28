@@ -1,320 +1,294 @@
-const desktop = document.querySelector("#desktop");
-const appWindow = document.querySelector("#app-window");
-const appContent = document.querySelector("#app-content");
-const startButton = document.querySelector("#start-button");
-const startMenu = document.querySelector("#start-menu");
-const startSearch = document.querySelector("#start-search");
-const startAppGrid = document.querySelector("#start-app-grid");
-const taskbarApp = document.querySelector("#taskbar-app");
-const taskbarAppTitle = document.querySelector("#taskbar-app-title");
-const gameLinks = [
-  { name: "2048", category: "Puzzle", description: "Slide, combine, and chase the next number.", url: "https://www.crazygames.com/game/2048" },
-  { name: "Eggy Car", category: "Cozy", description: "Take the scenic route and keep your egg safe.", url: "https://www.crazygames.com/game/eggys-car" },
-  { name: "Shell Shockers", category: "Action", description: "Egg-shaped action in a lively arena.", url: "https://www.crazygames.com/game/shell-shockers" },
-  { name: "Word Wipe", category: "Puzzle", description: "Spot words, clear the board, beat the clock.", url: "https://www.crazygames.com/game/word-wipe" },
-  { name: "Little Alchemy 2", category: "Cozy", description: "Mix simple things to discover something new.", url: "https://www.crazygames.com/game/little-alchemy-2" },
-  { name: "Tag", category: "Action", description: "Dash around and don't be the one who's it.", url: "https://www.crazygames.com/game/tag" },
-  { name: "Subway Surfers: Miami", category: "Action", description: "Dodge obstacles and dash through the Miami streets.", url: "https://browlu27.github.io/gamessite.github.io/projects/subway-surfers-unity/miami.html" }
+const games = [
+  {
+    name: "2048",
+    category: "Puzzle",
+    description: "Slide, combine, and chase the next number.",
+    url: "https://www.crazygames.com/game/2048",
+    art: "numbers",
+    symbol: "2048"
+  },
+  {
+    name: "Eggy Car",
+    category: "Cozy",
+    description: "Take the scenic route and keep your egg safe.",
+    url: "https://www.crazygames.com/game/eggys-car",
+    art: "sunny",
+    symbol: "☼"
+  },
+  {
+    name: "Shell Shockers",
+    category: "Action",
+    description: "Egg-shaped action in a lively arena.",
+    url: "https://www.crazygames.com/game/shell-shockers",
+    art: "electric",
+    symbol: "✳"
+  },
+  {
+    name: "Word Wipe",
+    category: "Puzzle",
+    description: "Spot words, clear the board, beat the clock.",
+    url: "https://www.crazygames.com/game/word-wipe",
+    art: "letters",
+    symbol: "Aa"
+  },
+  {
+    name: "Little Alchemy 2",
+    category: "Cozy",
+    description: "Mix simple things to discover something new.",
+    url: "https://www.crazygames.com/game/little-alchemy-2",
+    art: "alchemy",
+    symbol: "✧"
+  },
+  {
+    name: "Tag",
+    category: "Action",
+    description: "Dash around and don't be the one who's it.",
+    url: "https://www.crazygames.com/game/tag",
+    art: "tag",
+    symbol: "↗"
+  },
+  {
+    name: "Subway Surfers: Miami",
+    category: "Action",
+    description: "Dodge obstacles and dash through the Miami streets.",
+    url: "https://browlu27.github.io/gamessite.github.io/projects/subway-surfers-unity/miami.html",
+    art: "miami",
+    symbol: "〰"
+  },
+  {
+    name: "Moto X3M",
+    category: "Action",
+    description: "Race through wild tracks packed with stunts.",
+    url: "https://www.crazygames.com/game/moto-x3m",
+    art: "electric",
+    symbol: "M"
+  },
+  {
+    name: "Drift Boss",
+    category: "Action",
+    description: "Time every turn and stay on the winding track.",
+    url: "https://www.crazygames.com/game/drift-boss",
+    art: "sunny",
+    symbol: "↗"
+  },
+  {
+    name: "Stickman Hook",
+    category: "Action",
+    description: "Swing, release, and fly through each level.",
+    url: "https://www.crazygames.com/game/stickman-hook",
+    art: "tag",
+    symbol: "↗"
+  },
+  {
+    name: "Fireboy and Watergirl",
+    category: "Puzzle",
+    description: "Team up to solve puzzles in the Forest Temple.",
+    url: "https://www.crazygames.com/game/fireboy-and-watergirl-forest-temple",
+    art: "alchemy",
+    symbol: "◇"
+  },
+  {
+    name: "PAC-MAN",
+    category: "Action",
+    description: "Navigate the maze, collect dots, and watch for ghosts.",
+    url: "https://www.crazygames.com/game/pacman",
+    art: "sunny",
+    symbol: "◒"
+  },
+  {
+    name: "Vex 3",
+    category: "Action",
+    description: "Run, jump, and dodge your way through the course.",
+    url: "https://www.crazygames.com/game/vex-3",
+    art: "miami",
+    symbol: "V3"
+  },
+  {
+    name: "Chess Classic",
+    category: "Puzzle",
+    description: "Set up a board and plan your next move.",
+    url: "https://www.crazygames.com/game/chess-classic",
+    art: "letters",
+    symbol: "♞"
+  },
+  {
+    name: "Solitaire Classic",
+    category: "Puzzle",
+    description: "Sort the cards and clear the table.",
+    url: "https://www.crazygames.com/game/solitaire-classic",
+    art: "alchemy",
+    symbol: "A♠"
+  },
+  {
+    name: "Mahjong Classic",
+    category: "Puzzle",
+    description: "Match open tiles and clear the board.",
+    url: "https://www.crazygames.com/game/mahjong-classic",
+    art: "letters",
+    symbol: "▦"
+  },
+  {
+    name: "Bubble Shooter",
+    category: "Cozy",
+    description: "Match bubbles and clear a colorful board.",
+    url: "https://www.crazygames.com/game/bubble-shooter",
+    art: "miami",
+    symbol: "◉"
+  },
+  {
+    name: "Merge Fruit",
+    category: "Cozy",
+    description: "Drop and merge fruit to make bigger combos.",
+    url: "https://www.crazygames.com/game/merge-fruit",
+    art: "sunny",
+    symbol: "●"
+  },
+  {
+    name: "Agar.io",
+    category: "Action",
+    description: "Grow your cell and navigate a busy arena.",
+    url: "https://agar.io/",
+    art: "electric",
+    symbol: "●"
+  },
+  {
+    name: "Slither.io",
+    category: "Action",
+    description: "Guide your snake, collect glowing orbs, and grow.",
+    url: "https://slither.io/",
+    art: "tag",
+    symbol: "〰"
+  }
 ];
 
-const appCatalog = [
-  { id: "explorer", name: "File Explorer", glyph: "▰", icon: "icon-folder", keywords: "files folders documents" },
-  { id: "edge", name: "Microsoft Edge", glyph: "e", icon: "icon-edge", url: "https://www.microsoft.com/edge", keywords: "internet browser web" },
-  { id: "store", name: "Store", glyph: "▣", icon: "icon-store", keywords: "games sites marketplace" },
-  { id: "notepad", name: "Notepad", glyph: "▤", icon: "icon-notepad", keywords: "notes text write" },
-  { id: "calculator", name: "Calculator", glyph: "＋", icon: "icon-calculator", keywords: "math numbers" },
-  { id: "settings", name: "Settings", glyph: "⚙", icon: "icon-settings", keywords: "personalize wallpaper" },
-  { id: "games", name: "Games", glyph: "✦", icon: "icon-games", keywords: "arcade play puzzle action" },
-  { id: "tubi", name: "Tubi", glyph: "▶", icon: "icon-tubi", keywords: "movies films streaming tv shows google play" },
-  { id: "guide", name: "Play Guide", glyph: "✳", icon: "icon-guide", keywords: "helper suggestions chat" },
-  { id: "opera", name: "Opera GX", glyph: "O", icon: "icon-opera", url: "https://www.opera.com/gx", keywords: "browser web gaming" },
-  { id: "google", name: "Google Search", glyph: "G", icon: "icon-google", url: "https://www.google.com/", keywords: "search web internet" }
-];
+const gameGrid = document.querySelector("#game-grid");
+const gameSearch = document.querySelector("#game-search");
+const gameResults = document.querySelector("#game-results");
+const filterButtons = [...document.querySelectorAll("[data-game-filter]")];
+let activeCategory = "all";
 
-const templates = {
-  explorer: `<div class="app-toolbar"><span>Home</span><span>›</span><strong>Quick access</strong></div>
-    <div class="explorer-layout"><aside class="explorer-sidebar"><strong>Home</strong><span>★ &nbsp; Favorites</span><span>▣ &nbsp; Desktop</span><span>▤ &nbsp; Documents</span><span>↓ &nbsp; Downloads</span></aside>
-    <div class="explorer-content"><h2>Quick access</h2><p class="app-muted">A few handy places to start.</p>
-    <button class="folder-card" data-app="games"><span>✦</span><strong>Games</strong><small>6 browser games</small></button>
-    <button class="folder-card" data-app="store"><span>▣</span><strong>Game sites</strong><small>Browse available sites</small></button>
-    <button class="folder-card" data-app="notepad"><span>▤</span><strong>Notes</strong><small>Open a local notepad</small></button>
-    <p class="privacy-note">This is a visual demo. It does not access your device files.</p></div></div>`,
-  store: `<div class="app-toolbar"><strong>Store</strong><span class="app-muted">Places to discover browser games</span></div>
-    <div class="app-page"><div class="app-hero"><span class="mini-label">BROWSE THE WEB</span><h2>Pick a place to play</h2><p>These links open their original websites in a new tab. Site access depends on your network.</p></div>
-    <div class="site-grid">
-      <a href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer"><span class="site-icon site-purple">◈</span><strong>CrazyGames</strong><small>Big collection of browser games</small><span class="row-arrow">↗</span></a>
-      <a href="https://itch.io/games/html5" target="_blank" rel="noopener noreferrer"><span class="site-icon site-orange">✿</span><strong>itch.io HTML5</strong><small>Independent games to explore</small><span class="row-arrow">↗</span></a>
-      <a href="https://poki.com/" target="_blank" rel="noopener noreferrer"><span class="site-icon site-green">●</span><strong>Poki</strong><small>Quick games for your browser</small><span class="row-arrow">↗</span></a>
-      <a href="https://play.google.com/store/apps/details?id=com.tubitv" target="_blank" rel="noopener noreferrer"><span class="site-icon site-green">▶</span><strong>Tubi on Google Play</strong><small>View the Android app listing</small><span class="row-arrow">↗</span></a>
-      <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer"><span class="site-icon site-blue">G</span><strong>Google Search</strong><small>Search the web</small><span class="row-arrow">↗</span></a>
-    </div>
-    <p class="privacy-note">The App Store logo is a trademark of Apple Inc.; this project is not affiliated with Apple. <a href="https://logos-world.net/" target="_blank" rel="noopener noreferrer">Logo source</a>.</p></div>`,
-  notepad: `<div class="notepad-toolbar"><span>Untitled — Notepad</span><span>Text stays in this tab only</span></div><textarea class="notepad-area" aria-label="Notepad text" placeholder="Start typing..."></textarea>`,
-  calculator: `<div class="calculator-wrap"><div class="calculator-heading"><span>Calculator</span><small>Standard</small></div><output class="calculator-display" id="calculator-display" aria-live="polite">0</output>
-    <div class="calculator-keys">
-      <button data-calc="clear">C</button><button data-calc="sign">±</button><button data-calc="operator" data-value="÷">÷</button><button data-calc="operator" data-value="×">×</button>
-      <button data-calc="digit" data-value="7">7</button><button data-calc="digit" data-value="8">8</button><button data-calc="digit" data-value="9">9</button><button data-calc="operator" data-value="−">−</button>
-      <button data-calc="digit" data-value="4">4</button><button data-calc="digit" data-value="5">5</button><button data-calc="digit" data-value="6">6</button><button data-calc="operator" data-value="+">+</button>
-      <button data-calc="digit" data-value="1">1</button><button data-calc="digit" data-value="2">2</button><button data-calc="digit" data-value="3">3</button><button class="equals-key" data-calc="equals">=</button>
-      <button class="zero-key" data-calc="digit" data-value="0">0</button><button data-calc="decimal">.</button>
-    </div></div>`,
-  settings: `<div class="app-toolbar"><strong>Settings</strong><span class="app-muted">Make this desktop yours</span></div><div class="settings-content">
-    <div class="settings-heading"><span class="settings-big-icon">⚙</span><div><h2>Personalization</h2><p>Choose the feel of your Playfield desktop.</p></div></div>
-    <div class="setting-row"><div><strong>Desktop wallpaper</strong><small>Switch between the dark and blue color themes.</small></div><button class="toggle-button" id="wallpaper-toggle" type="button" aria-pressed="false">Use blue wallpaper</button></div>
-    <div class="setting-row"><div><strong>Privacy</strong><small>Apps here are demos and external links; this page stores no personal data.</small></div><span class="setting-status">On this device</span></div>
-    <p class="privacy-note">Playfield is an original desktop-style demo, not Windows and not affiliated with Microsoft.</p>
-  </div>`,
-  games: `<div class="app-toolbar"><strong>Games</strong><span class="app-muted">Your little game library</span></div>
-    <div class="games-heading"><div><span class="mini-label">BROWSER ARCADE</span><h2>Pick your next game</h2></div>
-      <div class="game-filters"><button class="selected" data-game-filter="all">All</button><button data-game-filter="Puzzle">Puzzle</button><button data-game-filter="Cozy">Cozy</button><button data-game-filter="Action">Action</button></div></div>
-    <a class="all-games-shortcut" href="https://browlu27.github.io/gamessite.github.io/" target="_blank" rel="noopener noreferrer"><span class="all-games-icon">✦</span><span><strong>All Games</strong><small>Open the full game collection</small></span><span class="row-arrow">↗</span></a>
-    <div class="game-list">${gameLinks.map((game) => `<a class="game-row" data-category="${game.category}" href="${game.url}" target="_blank" rel="noopener noreferrer"><span class="game-row-icon">${game.category === "Puzzle" ? "▦" : game.category === "Cozy" ? "☼" : "✦"}</span><span class="game-row-copy"><strong>${game.name}</strong><small>${game.description}</small></span><span class="game-category">${game.category}</span><span class="row-arrow">↗</span></a>`).join("")}</div>
-    <p class="privacy-note">External games only work where permitted. Availability and age ratings vary by site. The PlayStation icon is a trademark of Sony Interactive Entertainment; this project is not affiliated with Sony or PlayStation. <a href="https://commons.wikimedia.org/wiki/File:PlayStation_App_Icon.jpg" target="_blank" rel="noopener noreferrer">Icon source</a>.</p>`,
-  tubi: `<div class="app-toolbar"><strong>Tubi</strong><span class="app-muted">Movies &amp; TV</span></div>
-    <div class="app-page"><div class="app-hero"><span class="mini-label">TUBI</span><h2>Watch movies and TV</h2><p>Choose Google Play to view the app listing, or open Tubi in your browser.</p></div>
-    <div class="site-grid">
-      <a href="https://play.google.com/store/apps/details?id=com.tubitv" target="_blank" rel="noopener noreferrer"><span class="site-icon site-green">▶</span><strong>Google Play</strong><small>View the Tubi app listing</small><span class="row-arrow">↗</span></a>
-      <a href="https://tubitv.com/" target="_blank" rel="noopener noreferrer"><span class="site-icon site-red">▶</span><strong>Tubi website</strong><small>Watch from your browser</small><span class="row-arrow">↗</span></a>
-    </div>
-    <p class="privacy-note">These links open in new tabs. App installation and streaming availability depend on your device, region, account, and network permissions.</p></div>`,
-  guide: `<div class="guide-wrap"><div class="app-hero"><span class="mini-label">LOCAL DEMO · NOT A LIVE AI</span><h2>Play Guide</h2><p>Tell the guide your mood and get a suggestion from this page. Messages are not sent or stored.</p></div>
-    <div class="guide-chat" id="guide-chat" aria-live="polite"><div class="guide-message">Hi! Want something cozy, a quick puzzle, or an action game?</div></div>
-    <form class="guide-form" id="guide-form"><label class="sr-only" for="guide-input">Message the play guide</label><input id="guide-input" maxlength="160" placeholder="What are you in the mood for?" autocomplete="off"><button type="submit">Send</button></form>
-    <p class="privacy-note">I can't help bypass school filters or device rules. Play only where permitted. <a href="https://icons8.com/" target="_blank" rel="noopener noreferrer">Chat icon by Icons8</a>.</p></div>`
-};
-
-function buildStartMenu() {
-  appCatalog.forEach((app) => {
-    const entry = app.url ? document.createElement("a") : document.createElement("button");
-    entry.className = "start-app";
-    entry.dataset.search = `${app.name} ${app.keywords}`;
-    if (app.url) {
-      entry.href = app.url;
-      entry.target = "_blank";
-      entry.rel = "noopener noreferrer";
-      entry.addEventListener("click", closeStartMenu);
-    } else {
-      entry.type = "button";
-      entry.dataset.app = app.id;
-    }
-    const icon = document.createElement("span");
-    icon.className = `app-icon ${app.icon}`;
-    icon.textContent = app.glyph;
-    const title = document.createElement("span");
-    title.textContent = app.name;
-    entry.append(icon, title);
-    startAppGrid.append(entry);
+function renderGames() {
+  const query = gameSearch.value.trim().toLowerCase();
+  const visibleGames = games.filter((game) => {
+    const matchesCategory = activeCategory === "all" || game.category === activeCategory;
+    const matchesSearch = `${game.name} ${game.description} ${game.category}`.toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
   });
+
+  gameResults.textContent = `${visibleGames.length} ${visibleGames.length === 1 ? "game" : "games"} to explore`;
+  gameGrid.innerHTML = visibleGames.length
+    ? visibleGames.map((game) => `
+      <a class="game-card" href="${game.url}" target="_blank" rel="noopener noreferrer" aria-label="Play ${game.name} on its website">
+        <span class="game-art art-${game.art}" aria-hidden="true"><span class="art-mark">${game.symbol}</span><span class="art-decoration"></span></span>
+        <span class="game-card-info">
+          <span class="game-card-topline"><span class="game-category category-${game.category.toLowerCase()}">${game.category}</span><span class="game-open" aria-hidden="true">↗</span></span>
+          <strong>${game.name}</strong>
+          <span class="game-description">${game.description}</span>
+        </span>
+      </a>`).join("")
+    : `<div class="empty-state"><span>◌</span><strong>No games found</strong><p>Try another title or category.</p></div>`;
 }
 
-function closeStartMenu() {
-  startMenu.hidden = true;
-  startButton.setAttribute("aria-expanded", "false");
-}
-
-function openApp(appId) {
-  const app = appCatalog.find((item) => item.id === appId);
-  if (!app) return;
-  if (app.url) {
-    window.open(app.url, "_blank", "noopener,noreferrer");
-    closeStartMenu();
-    return;
-  }
-  const appNames = {
-    explorer: "File Explorer",
-    store: "Store",
-    notepad: "Notepad",
-    calculator: "Calculator",
-    settings: "Settings",
-    games: "Games",
-    tubi: "Tubi",
-    guide: "Play Guide"
-  };
-  document.querySelector("#window-title").textContent = appNames[appId];
-  document.querySelector("#window-app-icon").textContent = app.glyph;
-  document.querySelector("#window-app-icon").className = `window-app-icon ${app.icon}`;
-  taskbarAppTitle.textContent = appNames[appId];
-  taskbarApp.querySelector(".taskbar-app-icon").textContent = app.glyph;
-  taskbarApp.querySelector(".taskbar-app-icon").className = `taskbar-app-icon ${app.icon}`;
-  appContent.innerHTML = templates[appId];
-  appWindow.hidden = false;
-  appWindow.classList.remove("is-maximized");
-  document.querySelector("#maximize-window").setAttribute("aria-pressed", "false");
-  taskbarApp.hidden = false;
-  taskbarApp.setAttribute("aria-pressed", "true");
-  closeStartMenu();
-  if (appId === "calculator") setupCalculator();
-  if (appId === "guide") setupGuide();
-  if (appId === "settings") setupSettings();
-  if (appId === "games") setupGameFilters();
-}
-
-document.addEventListener("click", (event) => {
-  const launcher = event.target.closest("[data-app]");
-  if (launcher) openApp(launcher.dataset.app);
-});
-
-startButton.addEventListener("click", () => {
-  startMenu.hidden = !startMenu.hidden;
-  startButton.setAttribute("aria-expanded", String(!startMenu.hidden));
-  if (!startMenu.hidden) startSearch.focus();
-});
-
-startSearch.addEventListener("input", () => {
-  const query = startSearch.value.trim().toLowerCase();
-  startAppGrid.querySelectorAll(".start-app").forEach((entry) => {
-    entry.hidden = query !== "" && !entry.dataset.search.toLowerCase().includes(query);
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.gameFilter;
+    filterButtons.forEach((filter) => {
+      const selected = filter === button;
+      filter.classList.toggle("is-active", selected);
+      filter.setAttribute("aria-pressed", String(selected));
+    });
+    renderGames();
   });
 });
 
-document.addEventListener("click", (event) => {
-  const taskbarSearch = document.querySelector("#web-search-form");
-  if (!startMenu.hidden && !startMenu.contains(event.target) && !startButton.contains(event.target) && !taskbarSearch.contains(event.target)) closeStartMenu();
-});
+gameSearch.addEventListener("input", renderGames);
 
-function hideAppWindow() {
-  appWindow.hidden = true;
-  taskbarApp.setAttribute("aria-pressed", "false");
-}
-
-document.querySelector("#back-to-desktop").addEventListener("click", hideAppWindow);
-document.querySelector("#minimize-window").addEventListener("click", hideAppWindow);
-document.querySelector("#close-window").addEventListener("click", () => {
-  hideAppWindow();
-  taskbarApp.hidden = true;
-  appWindow.classList.remove("is-maximized");
-  document.querySelector("#maximize-window").setAttribute("aria-pressed", "false");
-});
-document.querySelector("#maximize-window").addEventListener("click", (event) => {
-  const maximized = appWindow.classList.toggle("is-maximized");
-  event.currentTarget.setAttribute("aria-pressed", String(maximized));
-});
-taskbarApp.addEventListener("click", () => {
-  appWindow.hidden = false;
-  taskbarApp.setAttribute("aria-pressed", "true");
-  closeStartMenu();
-});
-
-document.querySelector("#web-search-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const query = document.querySelector("#web-search").value.trim();
-  if (query) window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
-  else {
-    startMenu.hidden = false;
-    startButton.setAttribute("aria-expanded", "true");
-    startSearch.focus();
-  }
-});
-
-document.querySelector("#web-search").addEventListener("focus", () => {
-  startMenu.hidden = false;
-  startButton.setAttribute("aria-expanded", "true");
-  startSearch.value = document.querySelector("#web-search").value;
-  startSearch.dispatchEvent(new Event("input"));
+document.querySelector("#surprise-button").addEventListener("click", () => {
+  const query = gameSearch.value.trim().toLowerCase();
+  const choices = games.filter((game) => {
+    const matchesCategory = activeCategory === "all" || game.category === activeCategory;
+    return matchesCategory && `${game.name} ${game.description} ${game.category}`.toLowerCase().includes(query);
+  });
+  const pool = choices.length ? choices : games;
+  const choice = pool[Math.floor(Math.random() * pool.length)];
+  window.open(choice.url, "_blank", "noopener,noreferrer");
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeStartMenu();
+  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+    event.preventDefault();
+    gameSearch.focus();
+  }
 });
 
-function setupGameFilters() {
-  appContent.querySelectorAll("[data-game-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      appContent.querySelectorAll("[data-game-filter]").forEach((item) => item.classList.toggle("selected", item === button));
-      appContent.querySelectorAll(".game-row[data-category]").forEach((game) => {
-        game.hidden = button.dataset.gameFilter !== "all" && game.dataset.category !== button.dataset.gameFilter;
-      });
-    });
+const cursorOrb = document.querySelector("#cursor-orb");
+const cursorToggle = document.querySelector("#cursor-toggle");
+const cursorMenu = document.querySelector("#cursor-menu");
+const cursorPresets = {
+  mint: { color: "#83e7c1", shape: "M4 2v22l6-6 4 10 4-2-4-10h8z", glow: "rgba(131,231,193,.45)" },
+  violet: { color: "#a99cff", shape: "M16 1l4.4 9 9.6 1.4-7 6.8 1.7 9.7-8.7-4.6-8.7 4.6 1.7-9.7-7-6.8 9.6-1.4z", glow: "rgba(169,156,255,.5)" },
+  rose: { color: "#ff91b4", shape: "M16 29S2 20 2 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 10-12 19-12 19z", glow: "rgba(255,145,180,.5)" },
+  solar: { color: "#ffc46b", shape: "M16 1l3.2 9 8.2-5-3 9.1 9.2 1.9-9.2 2 3 9-8.2-5-3.2 9-3.2-9-8.2 5 3-9-9.2-2 9.2-1.9-3-9.1 8.2 5z", glow: "rgba(255,196,107,.5)" },
+  ice: { color: "#8edfff", shape: "M16 1L30 16 16 31 2 16z", glow: "rgba(142,223,255,.5)" },
+  lime: { color: "#d0f36b", shape: "M2 2h10v5h6V2h12v10h-5v6h5v12H18v-5h-6v5H2V18h5v-6H2z", glow: "rgba(208,243,107,.45)" },
+  coral: { color: "#ff806d", shape: "M2 2l27 13-11 3-6 11z", glow: "rgba(255,128,109,.5)" },
+  classic: { color: "#f0efff", shape: "M4 2v22l6-6 4 10 4-2-4-10h8z", glow: "rgba(240,239,255,.4)" }
+};
+
+function selectCursor(name) {
+  const preset = cursorPresets[name];
+  if (!preset) return;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="${preset.shape}" fill="${preset.color}" stroke="#0b0c13" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  const cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") 4 2`;
+  document.documentElement.style.setProperty("--cursor-default", `${cursor}, auto`);
+  document.documentElement.style.setProperty("--cursor-pointer", `${cursor}, pointer`);
+  document.documentElement.style.setProperty("--cursor-accent", preset.color);
+  document.documentElement.style.setProperty("--cursor-glow", preset.glow);
+  document.querySelectorAll(".cursor-option").forEach((option) => {
+    const selected = option.dataset.cursor === name;
+    option.classList.toggle("is-selected", selected);
+    option.setAttribute("aria-pressed", String(selected));
   });
 }
 
-function setupSettings() {
-  const button = document.querySelector("#wallpaper-toggle");
-  button.addEventListener("click", () => {
-    const blue = desktop.classList.toggle("blue-wallpaper");
-    button.setAttribute("aria-pressed", String(blue));
-    button.textContent = blue ? "Use dark wallpaper" : "Use blue wallpaper";
-  });
-}
+cursorToggle.addEventListener("click", () => {
+  const isOpen = cursorMenu.hidden;
+  cursorMenu.hidden = !isOpen;
+  cursorToggle.setAttribute("aria-expanded", String(isOpen));
+});
 
-function setupCalculator() {
-  const display = document.querySelector("#calculator-display");
-  let current = "0";
-  let stored = null;
-  let operator = null;
-  let replaceCurrent = false;
-  function show(value) {
-    current = String(value).slice(0, 14);
-    display.textContent = current;
+cursorMenu.addEventListener("click", (event) => {
+  const option = event.target.closest("[data-cursor]");
+  if (option) selectCursor(option.dataset.cursor);
+});
+
+document.addEventListener("click", (event) => {
+  if (!cursorMenu.hidden && !cursorMenu.contains(event.target) && !cursorToggle.contains(event.target)) {
+    cursorMenu.hidden = true;
+    cursorToggle.setAttribute("aria-expanded", "false");
   }
-  appContent.querySelector(".calculator-keys").addEventListener("click", (event) => {
-    const key = event.target.closest("[data-calc]");
-    if (!key) return;
-    const action = key.dataset.calc;
-    const value = key.dataset.value;
-    if (action === "clear") {
-      stored = null; operator = null; replaceCurrent = false; show("0");
-    } else if (action === "digit") {
-      show(replaceCurrent || current === "0" ? value : current + value);
-      replaceCurrent = false;
-    } else if (action === "decimal") {
-      if (replaceCurrent) { show("0."); replaceCurrent = false; }
-      else if (!current.includes(".")) show(`${current}.`);
-    } else if (action === "sign") {
-      show(String(Number(current) * -1));
-    } else if (action === "operator") {
-      stored = Number(current); operator = value; replaceCurrent = true;
-    } else if (action === "equals" && stored !== null && operator) {
-      const right = Number(current);
-      const result = operator === "+" ? stored + right
-        : operator === "−" ? stored - right
-          : operator === "×" ? stored * right
-            : right === 0 ? "Error" : stored / right;
-      stored = null; operator = null; replaceCurrent = true; show(result);
-    }
-  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !cursorMenu.hidden) {
+    cursorMenu.hidden = true;
+    cursorToggle.setAttribute("aria-expanded", "false");
+    cursorToggle.focus();
+  }
+});
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.addEventListener("pointermove", (event) => {
+    cursorOrb.style.left = `${event.clientX}px`;
+    cursorOrb.style.top = `${event.clientY}px`;
+    cursorOrb.classList.add("is-visible");
+    cursorOrb.classList.toggle("is-interactive", Boolean(event.target.closest("a, button, input")));
+  }, { passive: true });
+  document.addEventListener("pointerdown", () => cursorOrb.classList.add("is-pressed"));
+  document.addEventListener("pointerup", () => cursorOrb.classList.remove("is-pressed"));
+  document.addEventListener("pointerleave", () => cursorOrb.classList.remove("is-visible"));
 }
 
-function guideReply(text) {
-  if (/puzz|brain|think|number|word/i.test(text)) return "Try 2048 for a number puzzle or Word Wipe for a word hunt.";
-  if (/cozy|calm|relax|chill|creative|quiet/i.test(text)) return "Little Alchemy 2 is creative, and Eggy Car is a mellow little drive.";
-  if (/action|fast|quick|compete|energy|multiplayer/i.test(text)) return "Shell Shockers and Tag are the action picks in Games.";
-  if (/opera|gx|browser/i.test(text)) return "Open the Opera GX desktop shortcut for Opera's official site. This demo doesn't install or control a browser.";
-  if (/google|search|web/i.test(text)) return "Use the Google Search shortcut or the taskbar search to search the web.";
-  if (/school|blocked|filter|bypass|unblock/i.test(text)) return "I can't help bypass school filters or device rules. Use games and websites only where permitted.";
-  return "I'm a local demo with a few built-in suggestions. Ask for something cozy, a puzzle, or action.";
-}
-
-function setupGuide() {
-  const form = document.querySelector("#guide-form");
-  const input = document.querySelector("#guide-input");
-  const chat = document.querySelector("#guide-chat");
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    const userMessage = document.createElement("div");
-    userMessage.className = "guide-message user-guide-message";
-    userMessage.textContent = text;
-    const reply = document.createElement("div");
-    reply.className = "guide-message";
-    reply.textContent = guideReply(text);
-    chat.append(userMessage, reply);
-    chat.scrollTop = chat.scrollHeight;
-    input.value = "";
-    input.focus();
-  });
-}
-
-function updateClock() {
-  const now = new Date();
-  document.querySelector("#desktop-time").textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
-  document.querySelector("#tray-time").textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
-  const date = new Intl.DateTimeFormat(undefined, { month: "numeric", day: "numeric", year: "numeric" }).format(now);
-  document.querySelector("#desktop-date").textContent = date;
-  document.querySelector("#tray-date").textContent = date;
-}
-
-buildStartMenu();
-updateClock();
-window.setInterval(updateClock, 30_000);
+document.querySelector("#game-total").textContent = String(games.length);
+selectCursor("mint");
+renderGames();
