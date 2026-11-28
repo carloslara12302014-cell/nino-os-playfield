@@ -1,10 +1,10 @@
-# NINO-WEB on GitHub | NINO-OS WEB
+# NINO-WEB
 
-[**Open NINO-OS WEB**](https://carloslara12302014-cell.github.io/nino-os-playfield/)
+[**Open NINO-WEB**](https://carloslara12302014-cell.github.io/nino-os-playfield/)
 
 [**Download the website files**](nino-os-web.zip)
 
-**NINO-WEB** is the GitHub project for NINO-OS WEB, an independent, responsive browser-game hub. Browse a collection of quick game links, filter by mood, search for a title, or use “Surprise me” for a random pick. The About section explains the project.
+**NINO-WEB** is an independent, responsive browser-game hub. Browse a collection of quick game links, filter by mood, search for a title, or use “Surprise me” for a random pick. The About section explains the project.
 
 Use the **Cursor** menu to choose one of eight cursor styles. The selected style applies while the page is open.
 
